@@ -142,9 +142,7 @@ async def submit_role(
     # Process Role
     # ==========================================
 
-    updates = collect_job_role(
-        state
-    )
+    updates = collect_job_role(state)
 
     state.update(updates)
 
@@ -181,10 +179,7 @@ async def submit_role(
     # Save State
     # ==========================================
 
-    save_session(
-        session_id,
-        state
-    )
+    save_session(session_id,state)
 
     return state
 

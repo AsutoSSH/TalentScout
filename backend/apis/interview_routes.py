@@ -35,7 +35,7 @@ class RoleSubmissionResponse(BaseModel):
     question: str
     topic: str
     subtopic: str
-    difficulty: int
+    difficulty: Union[int, str]
     source_mode: Literal["normal", "book_rag"]
 
 class AnswerSubmissionResponse(BaseModel):
