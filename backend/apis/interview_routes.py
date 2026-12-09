@@ -65,7 +65,19 @@ async def role_endpoint(payload: RoleSubmissionPayload):
             source_mode=latest_q["source_mode"]
         )
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        full_traceback = traceback.format_exc()
+        print(
+            "\n===== FULL TRACEBACK =====\n")
+        print(full_traceback)
+
+        raise HTTPException(
+            status_code=500,
+            detail={
+
+                "error": str(e),
+                "traceback": full_traceback
+            }
+        )
 
 @router.post("/answer", response_model=AnswerSubmissionResponse)
 async def answer_endpoint(payload: AnswerSubmissionPayload):
